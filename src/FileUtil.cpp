@@ -46,7 +46,11 @@ void FileUtil::mkdirRecursive(std::string const& path) {
     if (exists(path))
         throw std::runtime_error(std::string("File exists and is not a directory: ") + path);
     mkdirRecursive(getParent(path));
+#ifdef _WIN32
+    if (mkdir(path.c_str()) != 0)
+#else
     if (mkdir(path.c_str(), 0744) != 0)
+#endif
         throw std::runtime_error(std::string("mkdir failed, path = ") + path);
 }
 
